@@ -3,8 +3,7 @@
 Design:
 - The smart-money **leaderboard** is fetched through the official ``orcalayer``
   SDK (the supported, versioned client). It is keyless.
-- The **/backtest** endpoint has no SDK method yet, so it is fetched via a thin
-  ``httpx`` wrapper against the same public API base. It is Premium (needs a key).
+- The **/backtest** endpoint is fetched via a thin ``httpx`` wrapper against the same public API base. It is Premium (needs a key).
 
 Nothing here is financial advice. See each notebook's disclaimer.
 """
@@ -63,7 +62,8 @@ def leaderboard(sort: str = "pnl", category: str | None = None,
 def backtest(address: str, limit: int = 500, api_key: str | None = None) -> dict:
     """Resolved positions for one wallet via /whale/{addr}/backtest (PREMIUM).
 
-    No SDK method exists for this yet, so it is a thin REST call. P&L already
+    A thin REST call; the SDK has had the same as ``OrcaLayer.backtest()`` since
+    0.2.12, and ``backtest_batch()`` for up to 50 wallets at once. P&L already
     encodes OrcaLayer's NegRisk/FIFO/farmer methodology — do not reconcile it
     against any other source. Returns {"positions": [...], "summary": {...}}.
     """
